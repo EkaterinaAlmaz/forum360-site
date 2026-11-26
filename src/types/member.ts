@@ -1,4 +1,4 @@
-export type MemberId = "ekaterina" | "marina" | "lyubov" | "anastasia";
+export type MemberId = "ekaterina" | "marina" | "lyubov" | "anastasia" | "darya";
 
 export type Member = {
   name: string;
@@ -10,5 +10,6 @@ export type Member = {
   s2Lab: string;
   s3: string;
   s3Lab: string;
+  extraStat?: { value: string; label: string };
   experience: string;
 };

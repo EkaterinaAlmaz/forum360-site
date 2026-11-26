@@ -1,0 +1,210 @@
+.section.team-section--spread {
+  display: block;
+  min-height: 0;
+  padding-block: clamp(30px, 5vw, 66px);
+  background: #eae9e2;
+}
+
+.team-spread-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(18px, 2.3vw, 36px);
+}
+
+.team-spread-heading h2 {
+  margin: 0;
+  font-size: clamp(2.05rem, 4.7vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.039em;
+}
+
+.team-spread-mark {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(43px, 6vw, 87px);
+  height: auto;
+}
+
+.team-spread {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 32fr) minmax(0, 32fr) minmax(0, 36fr);
+}
+
+.team-spread__member {
+  display: grid;
+  grid-template-rows: 44.6875cqw auto;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.team-spread__portrait {
+  position: relative;
+  display: block;
+  background: #bac8c7;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.team-spread__portrait img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: cover;
+}
+
+.team-spread__member[data-member="ekaterina"] .team-spread__portrait {
+  width: 43cqw;
+  clip-path: polygon(0 0, 100% 0, 74.42% 100%, 0 100%);
+}
+
+.team-spread__member[data-member="ekaterina"] img {
+  width: 47cqw;
+  height: 141%;
+  top: -14%;
+  left: -3cqw;
+  object-position: 52% 43%;
+  filter: saturate(0.7) contrast(1.04);
+}
+
+.team-spread__member[data-member="darya"] .team-spread__portrait {
+  width: 42.5cqw;
+  clip-path: polygon(25.88% 0, 100% 0, 75.29% 100%, 0 100%);
+}
+
+.team-spread__member[data-member="darya"] img {
+  width: 49cqw;
+  height: 113%;
+  top: -1%;
+  left: -1.5cqw;
+  object-position: 48% 36%;
+  filter: saturate(0.62) contrast(1.07);
+}
+
+.team-spread__member[data-member="anastasia"] .team-spread__portrait {
+  width: 36cqw;
+  clip-path: polygon(29.17% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.team-spread__member[data-member="anastasia"] img {
+  width: 43cqw;
+  height: 104%;
+  top: 0;
+  left: 0;
+  object-position: 50% 0;
+  filter: saturate(0.83) contrast(1.02);
+}
+
+.team-spread__caption {
+  display: block;
+  margin-top: 16px;
+  padding: 12px 8px 2px 0;
+  border-top: 1px solid #898e85;
+  pointer-events: auto;
+  min-width: 0;
+}
+
+.team-spread__member + .team-spread__member .team-spread__caption {
+  padding-left: 14px;
+  border-left: 1px solid #898e85;
+}
+
+.team-spread__name {
+  display: block;
+  font-size: clamp(1rem, 1.9vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.026em;
+}
+
+.team-spread__role {
+  display: block;
+  margin-top: 6px;
+  color: #4b5049;
+  font-size: clamp(0.76rem, 1.13vw, 1rem);
+  line-height: 1.35;
+}
+
+.team-spread__member:hover .team-spread__name,
+.team-spread__member:focus-visible .team-spread__name {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.team-spread__member:focus-visible {
+  outline: none;
+}
+
+.team-spread__member:focus-visible .team-spread__caption {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 680px) {
+  .section.team-section--spread {
+    padding-inline: 16px;
+  }
+
+  .team-spread-heading {
+    align-items: flex-start;
+  }
+
+  .team-spread-heading h2 {
+    max-width: 9em;
+  }
+
+  .team-spread-mark {
+    margin-top: 5px;
+  }
+
+  .team-spread {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 8px;
+  }
+
+  .team-spread__member {
+    grid-template-rows: auto auto;
+    align-content: start;
+  }
+
+  .team-spread__member[data-member="anastasia"] {
+    grid-column: 1 / -1;
+  }
+
+  .team-spread__member[data-member] .team-spread__portrait {
+    width: 100%;
+    aspect-ratio: 0.95;
+    clip-path: none;
+  }
+
+  .team-spread__member[data-member] img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: center 42%;
+  }
+
+  .team-spread__member[data-member="anastasia"] .team-spread__portrait {
+    aspect-ratio: 0.98;
+  }
+
+  .team-spread__member .team-spread__caption,
+  .team-spread__member + .team-spread__member .team-spread__caption {
+    border: 0;
+    margin: 0;
+    padding: 8px 0 0;
+    overflow-wrap: anywhere;
+  }
+}

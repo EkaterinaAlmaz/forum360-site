@@ -1,26 +1,23 @@
-import { TeamCircle } from "@/components/team/TeamCircle";
-import { TeamSectionDecor } from "@/components/team/TeamSectionDecor";
+import { TeamSpread } from "@/components/team/TeamSpread";
 import { Reveal } from "@/components/ui/Reveal";
 import { useSiteContent } from "@/context/contentContext";
+import { assetUrl } from "@/lib/assetUrl";
 
 export function TeamSection() {
   const { content } = useSiteContent();
 
   return (
-    <section className="section team-section" id="team" aria-labelledby="team-title">
-      <TeamSectionDecor />
-      <div className="section-head">
-        <span className="section-num mono">{content.team.sectionNumber}</span>
-        <h2 className="section-title" id="team-title">
+    <section className="section team-section team-section--spread" id="team" aria-labelledby="team-title">
+      <div className="team-spread-heading">
+        <h2 id="team-title">
           {content.team.title}
         </h2>
-        <p className="team-tagline">{content.team.tagline}</p>
+        <svg className="team-spread-mark" viewBox="450 524 91 43" aria-hidden="true">
+          <image href={assetUrl("assets/team/team-center.svg")} width="1000" height="1000" />
+        </svg>
       </div>
-      <p className="section-sub section-sub--mobile mono">
-        {content.team.mobileHint}
-      </p>
-      <Reveal className="team-wrapper">
-        <TeamCircle />
+      <Reveal>
+        <TeamSpread />
       </Reveal>
     </section>
   );

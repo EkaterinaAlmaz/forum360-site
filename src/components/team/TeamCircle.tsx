@@ -3,9 +3,8 @@ import { assetUrl } from "@/lib/assetUrl";
 import { useSiteContent } from "@/context/contentContext";
 import { useTeamInteraction } from "@/hooks/useTeamInteraction";
 import { TeamTooltip } from "@/components/team/TeamTooltip";
-import type { MemberId } from "@/types/member";
 
-const MEMBER_IDS = Object.keys(QUARTER_ASSETS) as MemberId[];
+const MEMBER_IDS = Object.keys(QUARTER_ASSETS) as (keyof typeof QUARTER_ASSETS)[];
 
 function isNode(value: EventTarget | null): value is Node {
   return value instanceof Node;

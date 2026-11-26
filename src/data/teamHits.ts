@@ -1,7 +1,9 @@
 import type { MemberId } from "@/types/member";
 import { assetUrl } from "@/lib/assetUrl";
 
-export const TEAM_HIT_PATHS: { member: MemberId; d: string }[] = [
+type CircleMemberId = Exclude<MemberId, "darya">;
+
+export const TEAM_HIT_PATHS: { member: CircleMemberId; d: string }[] = [
   {
     member: "ekaterina",
     d: "M78.46,523.98h231.02c0,0,11.42-144.56,168.02-168.1V124.94c0,0-70.56,0.19-151.96,36.88c0,0-8.03-4.82-13.76-31.18s-6.8-18.11-8.94-36c0,0,0.61-5.96-15.9-8.71c0,0-4.13-3.06-14.37,2.9c-10.24,5.96-12.23,10.85-12.08,16.51s1.83,16.05-4.74,24.31s-10.7,21.1-20.79,24.15s-25.22,21.25-27.82,31.64c-2.6,10.39,3.06,0.15-6.88,21.4c-9.94,21.25-9.48,28.59-7.49,29.96c1.99,1.38,11.46,3.63,10.55,9.32C202.4,251.82,87.74,343.85,78.46,523.98z",
@@ -21,7 +23,7 @@ export const TEAM_HIT_PATHS: { member: MemberId; d: string }[] = [
 ];
 
 export const QUARTER_ASSETS: Record<
-  MemberId,
+  CircleMemberId,
   { src: string; label: string }
 > = {
   ekaterina: {

@@ -10,6 +10,7 @@ type ModalProps = {
   children: ReactNode;
   backdropDataAttr?: string;
   closeDataAttr?: string;
+  focusOnTouch?: boolean;
 };
 
 export function Modal({
@@ -21,20 +22,23 @@ export function Modal({
   children,
   backdropDataAttr = "data-close-modal",
   closeDataAttr = "data-close-modal",
+  focusOnTouch = false,
 }: ModalProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const root = document.getElementById("root");
 
   useEffect(() => {
-    if (!open || !root) return;
+    if (!open || !root || focusOnTouch) return;
     root.setAttribute("aria-hidden", "true");
     return () => root.removeAttribute("aria-hidden");
-  }, [open, root]);
+  }, [open, root, focusOnTouch]);
 
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
+    const wasInert = root?.inert ?? false;
+    if (focusOnTouch && root) root.inert = true;
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -45,7 +49,10 @@ export function Modal({
       if (focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      if (!panelRef.current.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
@@ -59,19 +66,20 @@ export function Modal({
       const isCoarseTouch = window.matchMedia(
         "(hover: none) and (pointer: coarse)",
       ).matches;
-      if (isCoarseTouch) return;
+      if (isCoarseTouch && !focusOnTouch) return;
       const closeBtn = panelRef.current?.querySelector<HTMLElement>(
         `[${closeDataAttr}]`,
       );
-      closeBtn?.focus();
+      closeBtn?.focus({ preventScroll: true });
     }, 0);
 
     return () => {
       document.removeEventListener("keydown", onKey);
       window.clearTimeout(t);
-      prev?.focus();
+      if (focusOnTouch && root) root.inert = wasInert;
+      prev?.focus({ preventScroll: true });
     };
-  }, [open, onClose, closeDataAttr]);
+  }, [open, onClose, closeDataAttr, root, focusOnTouch]);
 
   if (!open) return null;
 

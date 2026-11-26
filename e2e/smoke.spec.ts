@@ -293,7 +293,7 @@ test("footer uses final copy and light palette", async ({ page }) => {
   expect(colors.chartColor).toBe(LIGHT);
 });
 
-test("desktop team tooltip opens without console errors", async ({ page }) => {
+test("team spread shows the updated roster and opens profiles by keyboard", async ({ page }) => {
   const consoleIssues: string[] = [];
   page.on("console", (message) => {
     if (["error", "warning"].includes(message.type())) {
@@ -304,14 +304,31 @@ test("desktop team tooltip opens without console errors", async ({ page }) => {
 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/#team");
-  await page.locator('.team-circle-hits path[data-member="marina"]').hover();
-  await expect(page.locator(".tooltip.is-active")).toBeVisible();
-  await expect(page.locator(".tooltip.is-active .tooltip-name")).toHaveText(
-    "Марина Плеханова",
-  );
+  const team = page.locator("#team");
+  await expect(team.locator(".team-spread__name")).toHaveText([
+    "Екатерина Алмаз",
+    "Дарья Вайтехович",
+    "Анастасия Гармашова",
+  ]);
 
-  const colors = await page.locator(".tooltip.is-active").evaluate((tooltip) => {
-    const style = getComputedStyle(tooltip);
+  const trigger = team.getByRole("button", { name: /Дарья Вайтехович/ });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Дарья Вайтехович" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".tmm-stat-val")).toHaveText(["6 лет", "50", "30+", "до 1 000"]);
+  await dialog.getByRole("button", { name: "Подробнее об опыте" }).click();
+  await expect(dialog.getByRole("listitem").first()).toHaveText(
+    "Подбирает площадки и подрядчиков под задачи мероприятия",
+  );
+  await dialog.getByRole("button", { name: "Следующий участник" }).click();
+  await expect(page.getByRole("dialog", { name: "Анастасия Гармашова" })).toBeVisible();
+  await page.getByRole("button", { name: "Следующий участник" }).click();
+  await expect(page.getByRole("dialog", { name: "Екатерина Алмаз" })).toBeVisible();
+  await page.getByRole("button", { name: "Предыдущий участник" }).click();
+  await expect(page.getByRole("dialog", { name: "Анастасия Гармашова" })).toBeVisible();
+  const colors = await page.locator(".tmm-panel").evaluate((panel) => {
+    const style = getComputedStyle(panel);
     return {
       bg: style.backgroundColor,
       color: style.color,
@@ -319,12 +336,15 @@ test("desktop team tooltip opens without console errors", async ({ page }) => {
   });
   expect(colors.bg).toBe(DARK);
   expect(colors.color).toBe(LIGHT);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(trigger).toBeFocused();
   expect(consoleIssues).toEqual([]);
 });
 
 async function expectTeamModalNoHorizontalOverflow(page: import("@playwright/test").Page) {
   await page.goto("/#team");
-  await page.locator('.team-circle-hits path[data-member="ekaterina"]').click();
+  await page.getByRole("button", { name: /Дарья Вайтехович/ }).click();
   await expect(page.locator(".modal--team-member.is-open")).toBeVisible();
   const scroll = page.locator(".modal--team-member .tmm-scroll");
   await expect(scroll).toBeVisible();
@@ -339,6 +359,13 @@ async function expectTeamModalNoHorizontalOverflow(page: import("@playwright/tes
 test("team modal at 320px without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await expectTeamModalNoHorizontalOverflow(page);
+  const close = page.getByRole("button", { name: "Закрыть" });
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Tab");
+  const profile = page.getByRole("region", { name: "Описание и показатели" });
+  await expect(profile).toBeFocused();
+  await page.keyboard.press("PageDown");
+  await expect.poll(() => profile.evaluate((region) => region.scrollTop)).toBeGreaterThan(0);
 });
 
 test("team modal at 768px without horizontal overflow", async ({ page }) => {
@@ -346,11 +373,24 @@ test("team modal at 768px without horizontal overflow", async ({ page }) => {
   await expectTeamModalNoHorizontalOverflow(page);
 });
 
-test("team modal on narrow viewport", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/#team");
-  await page.locator('.team-circle-hits path[data-member="ekaterina"]').click();
-  await expect(page.locator(".modal--team-member.is-open")).toBeVisible();
+test.describe("team modal on touch devices", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test("a portrait opens the dialog and focus stays inside it", async ({ page }) => {
+    await page.goto("/#team");
+    const trigger = page.getByRole("button", { name: /Екатерина Алмаз/ });
+    await trigger.locator(".team-spread__portrait").tap();
+    const dialog = page.getByRole("dialog", { name: "Екатерина Алмаз" });
+    const close = dialog.getByRole("button", { name: "Закрыть" });
+    await expect(close).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(dialog.getByRole("button", { name: "Подробнее об опыте" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(close).toBeFocused();
+    await close.tap();
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
 });
 
 test("compact desktop layout at 1100x620", async ({ page }) => {
@@ -364,18 +404,17 @@ test("compact desktop layout at 1100x620", async ({ page }) => {
   expect(heroBox!.height).toBeLessThanOrEqual(viewport.height);
 
   await page.goto("/#team");
-  const circle = page.locator(".circle-container");
-  await expect(circle).toBeVisible();
-  const circleBox = await circle.boundingBox();
-  expect(circleBox).not.toBeNull();
-  expect(circleBox!.height).toBeGreaterThanOrEqual(viewport.height * 0.42);
-  expect(circleBox!.height).toBeLessThanOrEqual(viewport.height * 0.72);
+  const portrait = page.locator(".team-spread__portrait").first();
+  await expect(portrait).toBeVisible();
+  const portraitBox = await portrait.boundingBox();
+  expect(portraitBox).not.toBeNull();
+  expect(portraitBox!.height).toBeGreaterThanOrEqual(viewport.height * 0.42);
+  expect(portraitBox!.height).toBeLessThanOrEqual(viewport.height * 0.78);
 });
 
 test("team modal on laptop 1024 viewport", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 1080 });
   await page.goto("/#team");
-  await page.locator('.team-circle-hits path[data-member="ekaterina"]').click();
-  await expect(page.locator(".modal--team-member.is-open")).toBeVisible();
-  await expect(page.locator(".tooltip.tooltip--in-circle")).toBeHidden();
+  await page.getByRole("button", { name: /Екатерина Алмаз/ }).click();
+  await expect(page.getByRole("dialog", { name: "Екатерина Алмаз" })).toBeVisible();
 });
