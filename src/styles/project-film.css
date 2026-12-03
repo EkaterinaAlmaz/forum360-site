@@ -1,0 +1,103 @@
+#film.project-film {
+  min-height: auto;
+  padding-block: clamp(32px, 5vw, 72px);
+  color: var(--text-on-dark);
+  background: var(--page-bg);
+  border-color: var(--line-on-dark);
+}
+
+.project-film__inner {
+  max-width: var(--container-wide);
+  margin-inline: auto;
+}
+
+.project-film__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-film__heading h2 {
+  font-size: clamp(2rem, 4.15vw, 3rem);
+  line-height: 1.04;
+}
+
+.project-film__duration {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-film__description {
+  max-width: 80ch;
+  margin: 0.75rem 0 clamp(18px, 2vw, 28px);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.project-film__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-dark);
+}
+
+.project-film__frame video,
+.project-film__cover,
+.project-film__cover img {
+  width: 100%;
+  height: 100%;
+}
+
+.project-film__cover {
+  position: relative;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+}
+
+.project-film__cover img {
+  display: block;
+  object-fit: cover;
+}
+
+.project-film__action {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: clamp(16px, 3vw, 36px);
+  padding-top: clamp(32px, 5vw, 72px);
+  background: linear-gradient(transparent, rgb(0 0 0 / 80%));
+  font: 600 clamp(0.875rem, 1.4vw, 1rem) var(--font-sans);
+}
+
+.project-film__play {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--surface-light);
+  color: var(--surface-dark);
+  font: 1rem/1 var(--font-sans);
+  transition: transform 160ms ease-out;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-film__cover:hover .project-film__play { transform: scale(1.06); }
+  .project-film__cover:active .project-film__play { transform: scale(0.97); }
+}
+
+.project-film__frame :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.project-film__error { margin-top: 0.75rem; }
+.project-film__error a { color: inherit; text-decoration: underline; }

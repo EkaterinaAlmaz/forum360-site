@@ -12,7 +12,7 @@ for (const viewport of [
     page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize(viewport);
     await page.goto("/#thanks");
-    await expect(page.locator("#cases + #thanks")).toBeVisible();
+    await expect(page.locator("#cases + #film + #thanks")).toBeVisible();
     await expect(page.locator("#main-content > section").last()).toHaveAttribute("id", "thanks");
     await expect(page.locator("#letters-title")).toHaveText("Нас благодарят");
     await expect(page.locator(".letter-card")).toHaveCount(3);

@@ -6,6 +6,7 @@ import { FooterSection } from "@/components/sections/FooterSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { TeamSection } from "@/components/sections/TeamSection";
 import { LettersSection } from "@/components/sections/LettersSection";
+import { ProjectFilm } from "@/components/sections/ProjectFilm";
 import { ContentProvider } from "@/context/contentContext";
 import { ModalProvider } from "@/context/modalContext";
 
@@ -18,6 +19,7 @@ export default function App() {
           <AboutSection />
           <TeamSection />
           <CasesSection />
+          <ProjectFilm />
           <LettersSection />
         </AppLayout>
       </ModalProvider>
