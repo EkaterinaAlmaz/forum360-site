@@ -1,4 +1,4 @@
-import{u as N,c as g,r as p,j as e}from"./index-CL1HwTTv.js";import{M as y}from"./Modal-Lcel1Lpt.js";function d(l){return l.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function T(l){return l.split(`
+import{u as N,c as g,r as p,j as e}from"./index-RzK13uCE.js";import{M as y}from"./Modal-CE133Hst.js";function d(l){return l.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function T(l){return l.split(`
 
 `).map(i=>{const n=i.trim();if(!n)return"";if(/^(Ключевые задачи|Проекты и заказчики|Среди заказчиков)$/i.test(n))return`<div class="tooltip-kicker">${d(n)}</div>`;const t=n.split(`
 `).map(s=>s.trim()).filter(Boolean);return t.length>1&&t.every(s=>s.startsWith("• ")||s.startsWith("- "))?'<ul class="tooltip-list">'+t.map(s=>{const r=s.slice(1).trim();return`<li>${d(r)}</li>`}).join("")+"</ul>":`<p>${d(n.replace(/\n/g," "))}</p>`}).join("")}function k(l){return!l||typeof l!="string"?"":l.split(/\n\n+/).map(i=>{const n=i.trim();if(!n)return"";const t=n.split(`
